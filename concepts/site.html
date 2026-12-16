@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Power Woman Africa · Main direction</title>
+<title>Power Woman Africa · The Annual Masterclass &amp; Summit 2027</title>
+<meta name="description" content="Power Woman Africa: the Annual Masterclass &amp; Summit, 12–13 March 2027, Lagos. A signature leadership and wealth experience founded and convened by Udo Okonjo.">
 <meta name="claude:search" content="Website design for an annual women's leadership and wealth masterclass and summit in Lagos. A light beige editorial landing page with a full-photo hero, two-day programme, delegate and organisation booking cards with a pricing calculator, masterclasses, a full-width photo slider, method list, founder profile, photo collage, reach, perspectives, FAQ and nomination form.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@200;300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
@@ -61,6 +62,12 @@ section{padding:clamp(80px,10vw,150px) 0}
 .menu nav a{font:300 clamp(1.9rem,1.2rem + 2.2vw,3.2rem)/1.15 var(--display);text-decoration:none;transition:padding .3s,color .3s}
 .menu nav a:hover{padding-left:14px;color:#f5c9cf}
 .menu .x{position:absolute;top:18px;right:var(--pad);background:none;border:0;color:inherit;min-height:44px;font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.menu .mbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.menu .mbtns a{font:500 12px/1 var(--sans);padding:0 22px;transition:background .3s,color .3s}
+.menu .mbtns a:hover{padding-left:22px}
+.menu .btn.light{background:#fbf5ec;color:var(--wine)}
+.menu .btn.light:hover{background:var(--blush);color:var(--wine)}
+.menu .btn.line:hover{background:#fbf5ec;color:var(--wine)}
 .menu .info{margin-top:auto;padding-top:30px;font-size:13px;opacity:.8}
 @media (max-width:760px){.menu{grid-template-columns:1fr}.menu figure{display:none}}
 
@@ -68,15 +75,24 @@ section{padding:clamp(80px,10vw,150px) 0}
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fbf5ec;overflow:hidden;padding:0}
 .hero .bg{position:absolute;inset:-8% 0;background:url(img/roundtable-founder.jpg) 30% 40%/cover;animation:zoom 14s ease-out both}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,8,14,.7),rgba(30,8,14,.15) 70%),linear-gradient(180deg,rgba(30,8,14,.35),rgba(30,8,14,.1) 40%,rgba(30,8,14,.85))}
+@keyframes fade{to{opacity:1}}
 @keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(28px,5vw,56px)}
 .hero .label{font:500 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#f5c9cf}
 .hero h1{margin-top:14px;font:300 clamp(3rem,1rem + 7.4vw,8.4rem)/.94 var(--display);letter-spacing:-.02em}
 .hero p.sub{max-width:520px;margin:22px 0 0;font-size:18px;opacity:.92}
-.regbar{margin-top:34px;display:grid;grid-template-columns:1fr auto;background:rgba(251,245,236,.95);color:var(--ink);max-width:860px}
+.hero .short{display:none}
+@media(max-width:760px){.hero .long{display:none}.hero .short{display:inline}.hero p.sub{font-size:16px}}
+.regbar{margin-top:34px;opacity:0;animation:fade .8s .9s forwards;display:grid;grid-template-columns:1fr auto;background:rgba(251,245,236,.95);color:var(--ink);max-width:860px}
 .regbar span{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:16px 22px;font:400 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .regbar a{display:flex;align-items:center;gap:10px;padding:0 26px;background:var(--wine);color:#fff;text-decoration:none;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
 @media(max-width:600px){.regbar{grid-template-columns:1fr}.regbar a{min-height:52px}}
+/* Desktop: the strip stays on screen while you scroll */
+@media(min-width:761px){
+  .regbar{position:fixed;z-index:45;margin:0;bottom:clamp(20px,3vw,36px);left:max(var(--pad),calc((100% - 1440px)/2 + var(--pad)));width:min(860px,calc(100% - 2 * var(--pad)));box-shadow:0 14px 34px -14px rgba(30,8,14,.45)}
+  .hero .wrap{padding-bottom:calc(clamp(20px,3vw,36px) + 50px + 40px)}
+  footer{padding-bottom:110px}
+}
 
 /* Opportunity: centred essay */
 .essay{max-width:980px;margin:0 auto;text-align:center}
@@ -251,13 +267,11 @@ footer{padding:70px 0 30px}
   <nav>
     <a href="#opportunity">The opportunity</a>
     <a href="#programme">Programme</a>
-    <a href="#join">Take your seat</a>
     <a href="#masterclasses">Masterclasses</a>
     <a href="#method">Method</a>
-    <a href="#founder">Udo Okonjo</a>
     <a href="#legacy">Legacy</a>
     <a href="#faq">Questions</a>
-    <a href="#nominate">Nominate a delegation</a>
+    <div class="mbtns"><a class="btn light" href="#join">Take your seat</a><a class="btn line" href="#nominate">Nominate a delegation</a></div>
     <p class="info">The Annual Masterclass &amp; Summit · 12–13 March 2027 · The Civic Centre, Victoria Island, Lagos</p>
   </nav>
   <button class="x" data-menu-close>Close ✕</button>
@@ -269,8 +283,8 @@ footer{padding:70px 0 30px}
     <div class="wrap">
       <p class="label">12–13 March 2027 · Lagos</p>
       <h1><span class="rise"><span style="--d:.3s">Build and own</span></span><span class="rise"><span style="--d:.45s"><em>what matters.</em></span></span></h1>
-      <p class="sub" data-reveal style="--d:.6s">The Annual Masterclass &amp; Summit. A signature leadership and wealth experience for women ready to lead bolder, build bigger and own more.</p>
-      <div class="regbar" data-reveal style="--d:.75s">
+      <p class="sub" data-reveal style="--d:.6s"><span class="long">The Annual Masterclass &amp; Summit. A signature leadership and wealth experience for women ready to lead bolder, build bigger and own more.</span><span class="short">The Annual Masterclass &amp; Summit, for women ready to lead bolder and own more.</span></p>
+      <div class="regbar">
         <span><b>Saturday 13 March</b> · The Civic Centre, VI Lagos <b>+ Friday online</b></span>
         <a href="#join">Register interest →</a>
       </div>
@@ -436,9 +450,9 @@ footer{padding:70px 0 30px}
       <div><h4>The convening</h4><p>12–13 March 2027<br>The Civic Centre, Ozumba Mbadiwe Avenue, Victoria Island, Lagos</p></div>
       <div><h4>Explore</h4><ul><li><a href="#programme">Programme</a></li><li><a href="#masterclasses">Masterclasses</a></li><li><a href="#founder">Founder</a></li></ul></div>
       <div><h4>Take part</h4><ul><li><a href="#join">Take your seat</a></li><li><a href="#nominate">Nominate</a></li><li><a href="#faq">Questions</a></li></ul></div>
-      <div><h4>Concepts</h4><ul><li><a href="index.html">All concepts</a></li></ul></div>
+      <div><h4>Follow the conversation</h4><p>Leadership. Wealth. Ownership.<br>Founded &amp; convened by Udo Okonjo</p></div>
     </div>
-    <p class="concept-flag">Design draft built on concept 3 (“Field Notes”), with the hero and menu from “Invitation” and the booking cards from “Runway”. Copy from the 2027 Corporate Prospectus. Photographs from the Power Woman Africa Lagos and South Africa convenings. Registration is not live.</p>
+    <p class="concept-flag">Website preview. Photographs from the Power Woman Africa Lagos and South Africa convenings. Online registration is not yet live.</p>
   </div>
 </footer>
 
