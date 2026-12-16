@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Woman Africa · Concept 4 · Salon</title>
+<meta name="claude:search" content="Website design concept for an annual women's leadership and wealth masterclass and summit in Lagos. A bright white and blush landing page with a high-contrast didone serif, arched photo frames, a full-screen menu with a Lagos and Johannesburg switch, participation offer cards, a numbered where-and-when key, photo gallery, FAQ and nomination form.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fffdfb,#141012);--blush:light-dark(#f7ebe7,#22191b);--ink:light-dark(#2b1d20,#f3e9e6);--soft:light-dark(#7d6a6b,#b9a8a6);--line:light-dark(#ecdcd6,#3a2d2f);
+  --wine:light-dark(#7b1e30,#e48b9b);--gold:#b08a4f;--acc:var(--wine);--thumb:var(--bg);
+  --serif:"Bodoni Moda",Didot,Georgia,serif;--sans:Karla,system-ui,sans-serif;--pad:clamp(18px,4vw,60px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08}
+h2{font-size:clamp(2.2rem,1.4rem + 3vw,4.2rem)}
+h2 em,h1 em{color:var(--wine)}
+.eyebrow{display:flex;align-items:center;gap:14px;font:500 12px/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+.c{text-align:center}.c .eyebrow{justify-content:center}.c .eyebrow::after{content:"";width:28px;height:1px;background:var(--gold)}
+.muted{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--wine);color:#fff;border:1px solid var(--wine);font:500 14px/1 var(--sans);letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:transparent;color:var(--wine)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--bg)}
+.again{display:inline-flex;gap:8px;align-items:center;margin-top:34px;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--wine);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:6px}
+.again:hover{color:var(--gold)}
+section{padding:clamp(80px,10vw,140px) 0}
+.arch{border-radius:999px 999px 0 0;overflow:hidden}
+
+/* Intro: a gold ring draws round the monogram */
+.intro{position:fixed;inset:0;z-index:100;background:#fffdfb;display:grid;place-items:center;animation:out .8s ease 2.4s forwards}
+.intro svg{width:150px;height:150px}
+.intro circle{fill:none;stroke:#b08a4f;stroke-width:1;stroke-dasharray:440;stroke-dashoffset:440;animation:ring 1.6s cubic-bezier(.65,0,.35,1) .2s forwards}
+.intro text{font:400 34px var(--serif);fill:#7b1e30;opacity:0;animation:fade .8s 1s forwards}
+@keyframes ring{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}@keyframes out{to{opacity:0;visibility:hidden}}
+.seen .intro{display:none}
+
+/* Header with logo that swaps light/dark */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--pad);transition:background .4s,box-shadow .4s}
+.scrolled .top{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.burger{justify-self:start;display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;font:500 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:10px 0}
+.burger i{display:grid;gap:5px;width:26px}.burger i::before,.burger i::after{content:"";height:1px;background:currentColor}
+.logo{text-align:center;text-decoration:none;line-height:1}
+.logo b{display:block;font:400 clamp(1.2rem,1rem + .8vw,1.6rem)/1 var(--serif);letter-spacing:.02em}
+.logo b em{color:var(--wine)}
+.logo small{display:block;margin-top:5px;font:500 9px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.top .btn{justify-self:end;min-height:42px;padding:0 20px}
+@media (max-width:640px){.burger span{display:none}.top .btn{display:none}}
+
+/* Full-screen menu with an edition switch */
+.menu{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.menu-open .menu{opacity:1;visibility:visible}.menu-open body{overflow:hidden}
+.menu .l{padding:22px var(--pad);display:flex;flex-direction:column;overflow:auto}
+.menu .bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sw{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.sw button{border:0;background:none;border-radius:999px;padding:8px 14px;cursor:pointer;font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.menu nav{margin:auto 0;padding:30px 0}
+.menu nav a{display:block;padding:6px 0;text-decoration:none;font:400 clamp(1.8rem,1.2rem + 2.2vw,3.2rem)/1.15 var(--serif);transition:color .3s,transform .3s}
+.menu nav a:hover{color:var(--wine);transform:translateX(8px)}
+.menu .ed{font-size:14px;color:var(--soft);max-width:42ch}
+.menu .r{position:relative;overflow:hidden}
+.menu .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.menu .r img[hidden]{display:block;opacity:0}
+.menu .r p{position:absolute;left:24px;bottom:20px;color:#fff;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+@media (max-width:860px){.menu{grid-template-columns:1fr}.menu .r{display:none}}
+
+/* Hero: headline and an arched photograph */
+.hero{padding:120px 0 60px;min-height:100svh;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center;width:100%}
+.hero h1{font-size:clamp(2.8rem,1.4rem + 5vw,6.4rem);line-height:1}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin:30px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
+.hero .meta b{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero figure{position:relative}
+.hero figure .arch{aspect-ratio:4/5.2}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+.hero .seal{position:absolute;left:-36px;bottom:40px;width:120px;height:120px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;text-align:center;font:400 13px/1.25 var(--serif)}
+.hero .seal b{display:block;font-size:30px;font-weight:400}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero figure{max-width:420px;width:100%;margin:0 auto}.hero .seal{left:-8px;width:100px;height:100px}}
+
+/* Opportunity */
+.opp{background:var(--blush)}
+.opp .lede{font:400 clamp(1.5rem,1.1rem + 1.6vw,2.5rem)/1.3 var(--serif);max-width:28ch;margin:24px auto}
+.opp .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:900px;margin:40px auto 0;text-align:left}
+@media (max-width:700px){.opp .cols{grid-template-columns:1fr}}
+
+/* Masterclasses */
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px}
+.mc article{border:1px solid var(--line);padding:clamp(26px,3.4vw,50px);display:flex;flex-direction:column;gap:16px;position:relative;background:var(--bg)}
+.mc .n{font:italic 400 5rem/1 var(--serif);color:var(--gold)}
+.mc h3{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem)}
+.mc .sub{font:italic 400 1.2rem var(--serif);color:var(--wine)}
+.mc ul{border-top:1px solid var(--line)}
+.mc li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mc .motto{font:400 1.15rem var(--serif);margin-top:auto}
+.mc .motto small{display:block;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:860px){.mc{grid-template-columns:1fr}}
+
+/* Method around the motto */
+.meth{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(20px,4vw,60px);align-items:center;margin-top:60px}
+.meth ul{display:grid;gap:30px}
+.meth .l li{text-align:right}
+.meth li b{display:block;font:400 1.35rem/1.2 var(--serif)}
+.meth li span{font-size:15px;color:var(--soft)}
+.meth .core{width:clamp(200px,24vw,320px);aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;text-align:center;padding:30px;font:italic 400 clamp(1.3rem,1rem + 1vw,1.9rem)/1.25 var(--serif);color:var(--wine);position:relative}
+.meth .core::after{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid var(--line)}
+@media (max-width:860px){.meth{grid-template-columns:1fr}.meth .l li{text-align:left}.meth .core{margin:0 auto;order:-1}}
+
+/* Founder */
+.founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,100px);align-items:center}
+.founder .arch{aspect-ratio:3/4}
+.founder .arch img{width:100%;height:100%;object-fit:cover}
+.founder .line{font:italic 400 clamp(1.2rem,1rem + .6vw,1.5rem)/1.4 var(--serif);margin:18px 0}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.roles li{background:var(--bg);padding:20px}
+.roles b{display:block;font:400 1.2rem var(--serif)}
+.roles span{font-size:14px;color:var(--soft)}
+@media (max-width:860px){.founder{grid-template-columns:1fr}.founder .arch{max-width:420px}}@media (max-width:480px){.roles{grid-template-columns:1fr}}
+
+/* Heritage */
+.her{background:var(--blush)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px;counter-reset:s}
+.steps li{position:relative;padding-top:56px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:400 15px var(--serif);color:var(--wine);background:var(--blush)}
+.steps li::after{content:"";position:absolute;top:19px;left:46px;right:-12px;height:1px;background:var(--gold);opacity:.5}
+.steps li:last-child::after{display:none}
+.steps .y{font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.steps b{display:block;font:400 1.4rem/1.2 var(--serif);margin:8px 0}
+.steps p{font-size:15px;color:var(--soft)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}.steps li::after{display:none}}@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* Gallery as a native scroller */
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,28vw,400px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 10px;scrollbar-width:thin}
+.gal figure{scroll-snap-align:start}
+.gal img{aspect-ratio:3/4;width:100%;object-fit:cover}
+.gal figure:nth-child(even) img{border-radius:999px 999px 0 0}
+.gal figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.galbar{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.galbar .ctl{display:flex;gap:8px}
+.galbar .ctl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer}
+.galbar .ctl button:hover{border-color:var(--wine);color:var(--wine)}
+
+/* Where & when: numbered key */
+.where{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.key li{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.key li:last-child{border-bottom:1px solid var(--line)}
+.key i{width:40px;height:40px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font:400 16px var(--serif);font-style:normal}
+.key b{display:block;font:400 1.3rem/1.3 var(--serif)}
+.key span{font-size:15px;color:var(--soft)}
+.where figure{position:relative}
+.where figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.where .pin{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font:400 16px var(--serif);box-shadow:0 0 0 8px color-mix(in srgb,var(--wine) 25%,transparent)}
+.cd{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:30px;padding:22px 26px;background:var(--blush);font-family:var(--serif)}
+.cd [data-countdown]{font-size:1rem}
+.cd p{font:500 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:860px){.where{grid-template-columns:1fr}}
+
+/* Participation offer cards */
+.offers{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:56px}
+.offer{display:flex;flex-direction:column;gap:12px;padding:26px 22px;border:1px solid var(--line);background:var(--bg);text-decoration:none;transition:border-color .3s,transform .4s,box-shadow .4s}
+.offer:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(123,30,48,.4)}
+.offer.feat{background:var(--wine);color:#fff;border-color:var(--wine)}
+.offer small{font:500 11px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.offer.feat small{color:#f1d3a6}
+.offer b{font:400 2rem/1 var(--serif)}
+.offer span{font-size:14px;opacity:.8}
+.offer em{margin-top:auto;font:500 13px var(--sans);font-style:normal;letter-spacing:.08em}
+.incl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:34px;font-size:15px}
+.incl li::before{content:"✦ ";color:var(--gold)}
+.calc{max-width:640px;margin:50px auto 0;padding:30px;border:1px solid var(--line);background:var(--blush)}
+.calc .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.calc [data-o=total]{font:400 2.6rem/1 var(--serif);color:var(--wine)}
+.calc [data-o=save]{font-size:14px;color:var(--gold)}
+@media (max-width:1060px){.offers{grid-template-columns:repeat(3,1fr)}}@media (max-width:640px){.offers{grid-template-columns:1fr 1fr}.offers .offer:first-child{grid-column:1/-1}}
+
+/* FAQ */
+.faq{max-width:900px;margin:50px auto 0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:400 clamp(1.15rem,1rem + .5vw,1.45rem)/1.3 var(--serif)}
+.faq summary::after{content:"+";color:var(--wine);font:300 1.6rem/1 var(--sans);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding-bottom:22px;color:var(--soft)}
+
+/* Nominate */
+.nom{background:var(--blush)}
+.nom .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.full{grid-column:1/-1}
+input:not([type=range]),select,textarea{padding:14px 16px;border:1px solid var(--line);background:var(--bg);font:400 16px var(--sans);text-transform:none;letter-spacing:0;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--wine)}
+[data-o=msg]{padding:14px 16px;background:var(--bg);border-left:2px solid var(--wine);font-size:15px}
+@media (max-width:860px){.nom .wrap{grid-template-columns:1fr}}@media (max-width:480px){form{grid-template-columns:1fr}}
+
+/* Footer with institutions strip */
+footer{padding:0 0 30px}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;text-align:center}
+.strip p.t{font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.strip ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;font:400 clamp(1.1rem,1rem + .5vw,1.5rem) var(--serif)}
+.strip li+li::before{content:"◆";font-size:.5em;color:var(--gold);margin-right:30px;vertical-align:middle}
+.strip .note{font-size:12px;color:var(--soft);margin-top:14px}
+.fmain{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:30px;padding:60px 0 40px}
+.fmain .logo{text-align:left}
+.fmain h4{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.fmain a{text-decoration:none;font-size:15px}.fmain a:hover{color:var(--wine)}
+.fmain li{margin:5px 0}
+@media (max-width:860px){.fmain{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<script>try{if(sessionStorage.getItem('pwa-intro-4'))document.documentElement.classList.add('seen');sessionStorage.setItem('pwa-intro-4','1')}catch(e){}</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="intro" aria-hidden="true"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="70" transform="rotate(-90 75 75)"/><text x="75" y="87" text-anchor="middle">PWA</text></svg></div>
+
+<header class="top">
+  <button class="burger" data-menu-open aria-label="Open menu"><i></i><span>Menu</span></button>
+  <a class="logo" href="#top"><b>Power Woman <em>Africa</em></b><small>Masterclass &amp; Summit</small></a>
+  <a class="btn" href="#seats">Reserve a seat</a>
+</header>
+
+<div class="menu" role="dialog" aria-label="Menu">
+  <div class="l">
+    <div class="bar">
+      <div class="sw" role="group" aria-label="Edition"><button aria-pressed="true" data-ed="lagos">Lagos 2027</button><button aria-pressed="false" data-ed="jhb">Johannesburg</button></div>
+      <button class="btn o" data-menu-close>Close</button>
+    </div>
+    <nav>
+      <a href="#opportunity">The opportunity</a>
+      <a href="#masterclasses">Masterclasses</a>
+      <a href="#method">Method</a>
+      <a href="#founder">Udo Okonjo</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#where">Where &amp; when</a>
+      <a href="#seats">Reserve a seat</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <p class="ed" id="edText"></p>
+    <p class="ed" style="margin-top:10px"><a href="index.html">See all four concepts</a></p>
+  </div>
+  <div class="r"><img id="edL" src="img/room.jpg" alt="The room at the Lagos convening"><img id="edJ" src="img/sa-group.jpg" alt="Delegates at the South Africa convening" hidden><p id="edCap">Lagos</p></div>
+</div>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-reveal>The Annual Masterclass &amp; Summit</p>
+        <h1 style="margin-top:24px"><span class="rise"><span>Leadership.</span></span><span class="rise"><span style="--d:.35s">Wealth.</span></span><span class="rise"><span style="--d:.5s"><em>Ownership.</em></span></span></h1>
+        <div class="meta" data-reveal style="--d:.6s"><span><b>When</b>12–13 March 2027</span><span><b>Where</b>Virtual &amp; Lagos, Nigeria</span><span><b>Convened by</b>Udo Okonjo</span></div>
+        <div class="acts" data-reveal style="--d:.7s"><a class="btn" href="#seats">Reserve a seat</a><a class="btn o" href="#nominate">Nominate a delegation</a></div>
+      </div>
+      <figure data-reveal style="--d:.3s"><div class="arch"><img src="img/founder-speaking.jpg" alt="Udo Okonjo addressing delegates in Lagos" fetchpriority="high"></div><div class="seal"><span><b>15</b>years in<br>the making</span></div></figure>
+    </div>
+  </section>
+
+  <section class="opp c" id="opportunity">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>The opportunity</p>
+      <h2 data-reveal style="margin-top:20px">Build and own <em>what matters.</em></h2>
+      <p class="lede" data-reveal id="oppL"></p>
+      <div class="cols"><p class="muted" data-reveal id="oppB"></p><p class="muted" data-reveal id="oppO"></p></div>
+      <a class="again" href="#seats">Reserve a seat →</a>
+    </div>
+  </section>
+
+  <section id="masterclasses">
+    <div class="wrap">
+      <div class="c"><p class="eyebrow" data-reveal>Two signature masterclasses</p><h2 data-reveal style="margin-top:20px">From high potential<br>to <em>high impact.</em></h2></div>
+      <div class="mc" id="mc"></div>
+      <div class="c"><a class="again" href="#seats">Reserve a seat →</a></div>
+    </div>
+  </section>
+
+  <section id="method" style="padding-top:0">
+    <div class="wrap">
+      <div class="c"><p class="eyebrow" data-reveal>The method</p><h2 data-reveal style="margin-top:20px;max-width:18ch;margin-inline:auto" id="methT"></h2></div>
+      <div class="meth"><ul class="l" id="mL"></ul><div class="core" data-reveal><span>Teach.<br>Demonstrate.<br>Apply.</span></div><ul id="mR"></ul></div>
+      <div class="c" style="margin-top:50px"><p class="muted" data-reveal id="outC"></p></div>
+    </div>
+  </section>
+
+  <section id="founder" style="padding-top:0">
+    <div class="wrap founder">
+      <div class="arch" data-reveal><img src="img/roundtable-founder-2.jpg" alt="Udo Okonjo leading a roundtable in Lagos" loading="lazy" style="object-position:30% 50%"></div>
+      <div>
+        <p class="eyebrow" data-reveal>Founder &amp; convener</p>
+        <h2 data-reveal style="margin-top:20px">Udo <em>Okonjo</em></h2>
+        <p class="line" data-reveal id="fLine"></p>
+        <p class="muted" data-reveal id="fBody"></p>
+        <ul class="roles" id="roles"></ul>
+        <p class="muted" data-reveal style="margin-top:20px;font-size:15px" id="fFac"></p>
+        <a class="again" href="#seats">Learn with Udo →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="her" id="heritage">
+    <div class="wrap">
+      <div class="c"><p class="eyebrow" data-reveal>Heritage</p><h2 data-reveal style="margin-top:20px" id="herT"></h2><p class="muted" data-reveal style="max-width:62ch;margin:20px auto 0" id="legacy"></p></div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap galbar"><div><p class="eyebrow" data-reveal>A community beyond borders</p><h2 data-reveal style="margin-top:20px">Lagos &amp; <em>Johannesburg</em></h2><p class="muted" data-reveal style="max-width:56ch;margin-top:16px" id="reachB"></p></div><div class="ctl"><button data-g="-1" aria-label="Previous photographs">←</button><button data-g="1" aria-label="Next photographs">→</button></div></div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Photographs from past convenings">
+      <figure><img src="img/sa-forbes-hall.jpg" alt="Guests at the South Africa convening" loading="lazy"><figcaption>South Africa edition</figcaption></figure>
+      <figure><img src="img/delegate-green.jpg" alt="A delegate at the Lagos convening" loading="lazy"><figcaption>Lagos</figcaption></figure>
+      <figure><img src="img/delegate-laugh.jpg" alt="A delegate laughing during a session" loading="lazy"><figcaption>Lagos</figcaption></figure>
+      <figure><img src="img/sa-founder-guest.jpg" alt="Guests at the South Africa convening" loading="lazy"><figcaption>South Africa edition</figcaption></figure>
+      <figure><img src="img/delegate-speaking-2.jpg" alt="A delegate speaking into a microphone" loading="lazy"><figcaption>Lagos</figcaption></figure>
+      <figure><img src="img/sa-forbes-duo.jpg" alt="Two guests at the South Africa convening" loading="lazy"><figcaption>South Africa edition</figcaption></figure>
+      <figure><img src="img/delegate-smile.jpg" alt="A delegate smiling during a session" loading="lazy"><figcaption>Lagos</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="where" style="padding-top:0">
+    <div class="wrap where">
+      <div>
+        <p class="eyebrow" data-reveal>Where &amp; when</p>
+        <h2 data-reveal style="margin-top:20px">Two days, <em>two rooms.</em></h2>
+        <ol class="key" id="key" style="margin-top:34px"></ol>
+        <div class="cd"><p>Until the<br>Town Hall</p><div data-countdown></div></div>
+      </div>
+      <figure data-reveal><img src="img/room.jpg" alt="The room set for a Power Woman Africa session in Lagos" loading="lazy"><span class="pin" style="left:12%;top:14%">1</span><span class="pin" style="right:14%;bottom:18%">2</span></figure>
+    </div>
+  </section>
+
+  <section id="seats" class="c" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Participation</p>
+      <h2 data-reveal style="margin-top:20px">Invest in your <em>women leaders.</em></h2>
+      <p class="muted" data-reveal style="max-width:56ch;margin:16px auto 0" id="who"></p>
+      <div class="offers" id="offers"></div>
+      <ul class="incl" id="incl"></ul>
+      <div class="calc" data-calc style="text-align:left">
+        <div class="row"><label for="n">Plan a different number</label><span data-o="n"></span></div>
+        <input id="n" type="range" min="1" max="50" value="8">
+        <div class="row"><span class="muted" data-o="per"></span><b data-o="total"></b></div>
+        <p data-o="save"></p>
+      </div>
+      <p class="muted" data-reveal style="max-width:60ch;margin:30px auto 0;font-size:15px" id="mast"></p>
+    </div>
+  </section>
+
+  <section id="faq" class="c" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Questions</p>
+      <h2 data-reveal style="margin-top:20px">Good to <em>know.</em></h2>
+      <div class="faq" id="faqs" style="text-align:left"></div>
+    </div>
+  </section>
+
+  <section class="nom" id="nominate">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Nominate</p>
+        <h2 style="margin-top:20px">Nominate your <em>delegation.</em></h2>
+        <p class="muted" style="margin-top:18px">Or explore a strategic partnership aligned with your talent, leadership and inclusion priorities.</p>
+        <div style="margin-top:30px;padding:24px;border:1px solid var(--line);background:var(--bg)"><p class="eyebrow" id="plS"></p><p style="font:400 1.5rem var(--serif);margin:10px 0 6px" id="plT"></p><p class="muted" style="font-size:15px" id="plD"></p></div>
+      </div>
+      <form data-nominate>
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Organisation<input name="org" autocomplete="organization"></label>
+        <label class="full">Work email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Interest<select name="type" id="type"><option>Individual place</option><option>Delegation (5 or more)</option><option>Strategic partnership</option></select></label>
+        <label>Delegates<input name="count" id="count" type="number" min="1" max="200" value="1"></label>
+        <label class="full">Message<textarea name="msg" rows="4"></textarea></label>
+        <div class="full"><button class="btn" type="submit">Send nomination</button></div>
+        <p class="full" data-o="msg" hidden role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="strip"><div class="wrap"><p class="t">Institutional engagements</p><ul id="strip"></ul><p class="note" id="insN"></p></div></div>
+  <div class="wrap">
+    <div class="fmain">
+      <div><a class="logo" href="#top"><b>Power Woman <em>Africa</em></b><small>Masterclass &amp; Summit</small></a><p class="muted" style="margin-top:18px;font-size:15px">Leadership. Wealth. Ownership.<br>Founded &amp; convened by Udo Okonjo.</p></div>
+      <div><h4>The convening</h4><p style="font-size:15px">12–13 March 2027<br>The Civic Centre, Victoria Island, Lagos</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#masterclasses">Masterclasses</a></li><li><a href="#founder">Founder</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#faq">Questions</a></li></ul></div>
+      <div><h4>Take part</h4><ul><li><a href="#seats">Reserve a seat</a></li><li><a href="#nominate">Nominate</a></li><li><a href="index.html">All four concepts</a></li></ul></div>
+    </div>
+    <p class="concept-flag">Design concept 4 of 4 (“Salon”). Copy from the 2027 Corporate Prospectus. Photographs from the Power Woman Africa Lagos and South Africa convenings. Institution names shown as text only. Registration is not live.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+{
+  const D = PWA, e = PWAUI.esc, $ = id => document.getElementById(id), set = (id, t) => $(id).textContent = t, money = PWAUI.money;
+
+  /* Edition switch in the menu */
+  const ed = {
+    lagos: ['Lagos', 'The 2027 Annual Masterclass & Summit: Friday 12 March online, Saturday 13 March at The Civic Centre, Victoria Island, Lagos.'],
+    jhb: ['Johannesburg', 'Power Woman convenings in Johannesburg form part of the wider history of these conversations. Photographs from the South Africa edition appear throughout this page.']
+  };
+  const pickEd = k => {
+    document.querySelectorAll('[data-ed]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ed === k));
+    $('edL').hidden = k !== 'lagos'; $('edJ').hidden = k !== 'jhb'; set('edCap', ed[k][0]); set('edText', ed[k][1]);
+  };
+  document.querySelectorAll('[data-ed]').forEach(b => b.addEventListener('click', () => pickEd(b.dataset.ed))); pickEd('lagos');
+
+  set('oppL', D.opportunity.lede); set('oppB', D.opportunity.body); set('oppO', D.opportunity.org);
+
+  $('mc').innerHTML = D.masterclasses.map((m, i) => `<article data-reveal style="--d:${i * .1}s"><span class="n">${m.no}</span><h3>${e(m.title)}</h3><p class="sub">${e(m.sub)}</p><p class="muted">${e(m.text)}</p>
+    <ul>${m.topics.map(t => `<li>${e(t)}</li>`).join('')}</ul><p class="muted" style="font-size:14px">Tools: ${e(m.tools)}</p><p class="motto"><small>${e(m.mottoLabel)}</small>${e(m.motto)}</p></article>`).join('');
+
+  set('methT', D.method.title); set('outC', D.outcomes.close);
+  const mi = (m, i) => `<li data-reveal style="--d:${i * .08}s"><b>${e(m.t)}</b><span>${e(m.d)}</span></li>`;
+  $('mL').innerHTML = D.method.items.slice(0, 3).map(mi).join(''); $('mR').innerHTML = D.method.items.slice(3).map(mi).join('');
+
+  set('fLine', D.founderBio.line); set('fBody', D.founderBio.body); set('fFac', D.founderBio.faculty);
+  $('roles').innerHTML = D.founderBio.roles.map(r => `<li><b>${e(r.t)}</b><span>${e(r.d)}</span></li>`).join('');
+
+  set('herT', D.heritage.title); set('legacy', D.legacy.body);
+  $('steps').innerHTML = D.heritage.steps.map((s, i) => `<li data-reveal style="--d:${i * .1}s"><span class="y">${e(s.y)}</span><b>${e(s.t)}</b><p>${e(s.d)}</p></li>`).join('');
+
+  set('reachB', D.reach.body);
+  document.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => $('gal').scrollBy({ left: +b.dataset.g * $('gal').clientWidth * .7, behavior: 'smooth' })));
+
+  $('key').innerHTML = [
+    ['1', D.days[0].day + ' · ' + D.days[0].time, D.days[0].title + ', online. ' + D.days[0].text],
+    ['2', D.days[1].day + ' · ' + D.days[1].time, D.days[1].title + '. ' + D.venue + '.']
+  ].map(([n, t, d]) => `<li data-reveal><i>${n}</i><div><b>${e(t)}</b><span>${e(d)}</span></div></li>`).join('');
+
+  set('who', D.pricing.who); set('mast', D.beyond.mastermind);
+  const P = D.pricing;
+  $('offers').innerHTML = [`<a class="offer" href="#nominate" data-n="1"><small>Executive</small><b>${money(P.exec)}</b><span>One delegate</span><em>Reserve →</em></a>`]
+    .concat(P.tiers.map((t, i) => `<a class="offer${i === 1 ? ' feat' : ''}" href="#nominate" data-n="${t}"><small>Delegation of ${t}</small><b>${money(t * P.group)}</b><span>${money(P.group)} each · save ${money(t * (P.exec - P.group))}</span><em>Nominate →</em></a>`)).join('');
+  $('offers').addEventListener('click', ev => { const a = ev.target.closest('[data-n]'); if (!a) return; const n = +a.dataset.n; $('count').value = n; $('type').selectedIndex = n >= P.min ? 1 : 0; });
+  $('incl').innerHTML = P.includes.map(x => `<li>${e(x)}</li>`).join('');
+
+  $('faqs').innerHTML = D.faq.map(f => `<details><summary>${e(f.q)}</summary><p>${e(f.a)}</p></details>`).join('');
+  set('plS', D.beyond.playbook.s); set('plT', D.beyond.playbook.t); set('plD', D.beyond.playbook.d);
+
+  $('strip').innerHTML = D.institutions.items.map(x => `<li>${e(x.n)}</li>`).join(''); set('insN', D.institutions.note);
+
+  PWAUI.init();
+}
+</script>
+</body>
+</html>
